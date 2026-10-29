@@ -8,6 +8,7 @@ import PaginatedCard from "./components/PaginatedCard";
 import Footer from "./components/Footer";
 import AboutPage from "./pages/AboutPage";
 import QualificationsPage from "./pages/QualificationsPage";
+import ResearchPage from "./pages/ResearchPage";
 import ContactPage from "./pages/ContactPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import NavBar from "./components/NavBar";
@@ -418,11 +419,6 @@ This project planted the seed for everything that followed. It's where I first e
             file: "/assets/qualifications/Igor_Polajzer_FERI_RIT_diploma.pdf"
         },
         {
-            title: "Research Paper – Hibridni pristop večagentnega iskanja poti s toplotno karto",
-            description: "Co-authored research paper on a **hybrid approach to multi-agent pathfinding using a heat map** (*Hybrid Approach to Multi-Agent Pathfinding with a Heat Map*). [View on ResearchGate](https://www.researchgate.net/publication/414966595_Hibridni_pristop_vecagentnega_iskanja_poti_s_toplotno_karto)",
-            file: "/assets/qualifications/Hibridni pristop večagentnega iskanja poti s toplotno karto.pdf"
-        },
-        {
             title: "Dewesoft PRO Training – DAQ & Signal Analysis",
             description: "Completion certificates for **10 [Dewesoft Academy](https://dewesoft.com/academy/online) PRO Training courses**, including the *PRO Star* qualification. Covers the full measurement chain: **sensors and signal conditioning**, **data acquisition**, and **digital signal processing** (*FFT, order analysis, strain, vibration, and acoustics*).",
             file: "/assets/qualifications/Dewesoft_PRO_Training_certificates.pdf"
@@ -436,6 +432,14 @@ This project planted the seed for everything that followed. It's where I first e
         {
             title: "Fundamentals of Deep Learning - Nvidia",
             file: "/assets/qualifications/Fundamentals_of_deep_learning _ NVIDIA.pdf"
+        }
+    ];
+
+    const papers = [
+        {
+            title: "Research Paper – Hibridni pristop večagentnega iskanja poti s toplotno karto",
+            description: "Co-authored research paper on a **hybrid approach to multi-agent pathfinding using a heat map** (*Hybrid Approach to Multi-Agent Pathfinding with a Heat Map*). [View on ResearchGate](https://www.researchgate.net/publication/414966595_Hibridni_pristop_vecagentnega_iskanja_poti_s_toplotno_karto)",
+            file: "/assets/research/Hibridni pristop večagentnega iskanja poti s toplotno karto.pdf"
         }
     ];
 
@@ -455,7 +459,13 @@ This project planted the seed for everything that followed. It's where I first e
             navbar: "true",
             element: <AboutPage cards={cards} timelineItems={timelineItems}/>
         },
-        {path: "/projects", navbar: "true", label: "My Projects", element: <ProjectsPage projects={projects}/>},
+        {path: "/projects", navbar: "true", label: "Projects", element: <ProjectsPage projects={projects}/>},
+        {
+            path: "/research",
+            navbar: "true",
+            label: "Research",
+            element: <ResearchPage papers={papers}/>
+        },
         {
             path: "/qualifications",
             navbar: "true",
