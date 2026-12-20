@@ -253,9 +253,9 @@ Welcome to the **portfolio you're browsing right now** — a dynamic and ever-ev
 - Reach out to me directly through the contact form  
 - Find quick links to my **LinkedIn** and **GitHub**  
 
-**Coming Soon: Build Your Own Portfolio**  
-I'm currently working on a custom **domain-specific language (DSL)** for portfolio creation.  
-Soon, **you** will be able to generate your own portfolio website using a simple, expressive DSL notation — right here.
+**Build Your Own Portfolio**
+This portfolio is generated with a custom **domain-specific language (DSL)** for portfolio creation.
+**You** can build your own portfolio website with it too, using a simple, expressive DSL notation. It's available in the [Personal Portfolio DSL repository](https://github.com/IgorPolajzer/Personal_portfolio_DSL).
 
 Have fun exploring!
 `,
