@@ -11,6 +11,8 @@ const Starfield = () => {
     const speeds = [0.05, 0.1, 0.2];
     const baseStarCount = 50;
     let shootingStar = null;
+    let shootingStarTimeout;
+    let animationFrameId;
 
     // Get Tailwind theme colors dynamically
     const getCSSVar = (name) =>
@@ -22,6 +24,17 @@ const Starfield = () => {
     textBase: getCSSVar("--stars-text-base") || "#ffffff",
     bgPrimary: getCSSVar("--stars-bg-primary") || "#0a1428",
   });
+
+    // Reading computed styles every frame forces a style recalculation, so the
+    // colors are cached and only refreshed when the theme class on <html> changes.
+    let themeColors = getThemeColors();
+    const themeObserver = new MutationObserver(() => {
+      themeColors = getThemeColors();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     // Resize canvas
     function resizeCanvas() {
@@ -66,7 +79,7 @@ const Starfield = () => {
     // Draw stars and background
     function drawStars() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const colors = getThemeColors();
+      const colors = themeColors;
 
       const gradient = ctx.createRadialGradient(
         canvas.width / 2,
@@ -108,7 +121,7 @@ const Starfield = () => {
       };
 
       const nextAppearance = Math.random() * 20000 + 20000;
-      setTimeout(createShootingStar, nextAppearance);
+      shootingStarTimeout = setTimeout(createShootingStar, nextAppearance);
     }
 
     function updateShootingStar() {
@@ -130,7 +143,7 @@ const Starfield = () => {
 
     function drawShootingStar() {
       if (!shootingStar) return;
-      const colors = getThemeColors();
+      const colors = themeColors;
 
       // Use textBase color for shooting star with opacity
       const gradient = ctx.createLinearGradient(
@@ -177,22 +190,26 @@ const Starfield = () => {
         drawStars();
         drawShootingStar();
       }
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
     }
 
     let resizeTimeout;
-    window.addEventListener("resize", () => {
+    const onResize = () => {
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(resizeCanvas, 200);
-    });
+    };
+    window.addEventListener("resize", onResize);
 
     resizeCanvas();
-    createStars();
-    setTimeout(createShootingStar, Math.random() * 20000 + 20000);
+    shootingStarTimeout = setTimeout(createShootingStar, Math.random() * 20000 + 20000);
     animate();
 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
+      cancelAnimationFrame(animationFrameId);
+      clearTimeout(resizeTimeout);
+      clearTimeout(shootingStarTimeout);
+      themeObserver.disconnect();
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 

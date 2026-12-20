@@ -2,6 +2,12 @@ import React from "react";
 import ReactMarkdown from "react-markdown";
 import {renderPDFSection} from "../util";
 
+const videoMimeType = (src) => {
+    if (src.endsWith(".webm")) return "video/webm";
+    if (src.endsWith(".mov")) return "video/quicktime";
+    return "video/mp4";
+};
+
 export default function ProjectPage({title, status, description, githubUrl, url, videos, technologies, pdfs, custom}) {
     const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
@@ -62,8 +68,16 @@ export default function ProjectPage({title, status, description, githubUrl, url,
                     <div className="mb-6">
                         {videos.map((video, idx) => (
                             <div key={idx} className="mb-4">
-                                <video width="100%" height="100%" controls>
-                                    <source src={video} type="video/mp4"/>
+                                {/* preload="none": nothing is downloaded until the user presses play.
+                                    Poster is expected next to the video as <name>_poster.jpg. */}
+                                <video
+                                    className="w-full h-auto"
+                                    controls
+                                    playsInline
+                                    preload="none"
+                                    poster={video.replace(/\.[^.]+$/, "_poster.jpg")}
+                                >
+                                    <source src={video} type={videoMimeType(video)}/>
                                     Your browser does not support the video tag.
                                 </video>
                             </div>

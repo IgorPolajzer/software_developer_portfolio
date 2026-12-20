@@ -11,6 +11,8 @@ function ProjectsPage({projects}) {
                         <img
                             src={project.image}
                             alt={project.title}
+                            loading="lazy"
+                            decoding="async"
                             className="object-contain rounded-3xl max-h-full max-w-full p-3"
                         />
                         <div

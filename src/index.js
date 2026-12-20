@@ -173,7 +173,7 @@ function App() {
 
     const projects = [
         {
-            image: "/assets/daq_platform/daq_platform.png",
+            image: "/assets/daq_platform/daq_platform.webp",
             route: "/projects/real-time-daq-platform",
             github: "https://github.com/IgorPolajzer/daq_platform",
             title: "Real-Time DAQ & Signal Analysis Platform",
@@ -215,7 +215,7 @@ Morph is still growing (just like its users), with a public release on the **Goo
 I’m excited to keep evolving it and turning it into something people can genuinely benefit from.`,
             github: "https://github.com/IgorPolajzer/Morph",
             videos: [
-                "/assets/morph_project/Demonstracija_Morph.mov"
+                "/assets/morph_project/Demonstracija_Morph.mp4"
             ],
             pdfs: [
                 {title: "Diploma Thesis presentation", file: "/assets/morph_project/Igor_Polajzer_predstavitev_diplomske_naloge.pdf"},
@@ -238,7 +238,7 @@ I’m excited to keep evolving it and turning it into something people can genui
             ]
         },
         {
-            image: "/assets/portfolio_project/portfolio_project.png",
+            image: "/assets/portfolio_project/portfolio_project.webp",
             route: "/projects/personal-portfolio-project",
             title: "Personal portfolio website & Portfolio DSL",
             status: "In progress",
@@ -269,7 +269,7 @@ Have fun exploring!
             ]
         },
         {
-            image: "/assets/direct4me_project/direct4me_project.png",
+            image: "/assets/direct4me_project/direct4me_project.webp",
             route: "/projects/direct-4-me-project",
             title: "Direct4Me manager website and mobile app",
             description: `
@@ -314,7 +314,7 @@ Direct4Me ensures a **secure and efficient delivery experience** for all users.
             ]
         },
         {
-            image: "/assets/tanktitans_project/tank_titans_project.png",
+            image: "/assets/tanktitans_project/tank_titans_project.webp",
             route: "/projects/tank-titans",
             title: "Tank Titans",
             status: "Completed",
@@ -354,7 +354,7 @@ A **classic two-player game** of chess built from the ground up using **Java and
             ]
         },
         {
-            image: "/assets/patrik_pivko_website/patrik_pivko_website.png",
+            image: "/assets/patrik_pivko_website/patrik_pivko_website.webp",
             route: "/projects/patrik-pivko-website",
             title: "Studio Patrik Pivko s.p. – Website",
             status: "Completed",
@@ -381,7 +381,7 @@ The website, **masaze-pivko.com**, serves as the digital hub for a massage and w
             ]
         },
         {
-            image: "/assets/maturitetna_naloga/slika.jpg",
+            image: "/assets/maturitetna_naloga/slika.webp",
             route: "/projects/coin-counting-machine",
             title: "Coin counting machine (Mechatronics Matura Thesis)",
             status: "Completed",
